@@ -5,7 +5,7 @@ prog((PCB_LAYER,ST_LAYER,outline,get_outline,T_0001,T_0001,Poly_0001,Poly_0002)
     ST_LAYER    = "SUBSTRATE GEOMETRY/OUTLINE"
     outline     = nil
     T_0001      = nil   ; 收集XXX線寬的層 Table格式 ( 可自訂 )
-    T_0001      = nil   ; 收集XXX線寬的層 Table格式 ( 可自訂 )
+    T_0002      = nil   ; 收集XXX線寬的層 Table格式 ( 可自訂 )
     Poly_0001   = nil   ; 收集XXX線寬的層 Table格式 ( 可自訂 )
     Poly_0002   = nil   ; 收集XXX線寬的層 Table格式 ( 可自訂 )
     ; ------------------------------->>【 抓取版框的 dbid 】
@@ -138,15 +138,28 @@ prog((PCB_LAYER,ST_LAYER,outline,get_outline,T_0001,T_0001,Poly_0001,Poly_0002)
     )
 
     T_0001          = funcall(get_outline ?width 0.0)
-    T_0001          = funcall(get_outline ?width 0.0)
+    T_0002          = funcall(get_outline ?width 0.0)
 
     if(T_0001 then
         Poly_0001   = funcall(get_boardpoly ?table T_0001)
     )
-    if(T_0001 then
-        Poly_0002   = funcall(get_boardpoly ?table T_0001)
+    if(T_0002 then
+        Poly_0002   = funcall(get_boardpoly ?table T_0002)
     )
     
     ; ------------------------------->>【 Poly 的合併或是消除 】
-    error()
+    ;       :D
+    ;       :D
+    ;       :D
+    ;       :D
+    ;       :D
+    ;       :D
+    ;       :D
+    ;       :D
+    ; ------------------------------->>【 回傳Polygon 】
+    return(Poly_0001)
 ))
+
+
+g_kimboss = kimboss_GetBoardArea()
+printf("Find %n Polygon\n",length(g_kimboss))
